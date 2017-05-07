@@ -23,24 +23,24 @@ Let's say you created a `Structure` which called *My first component*, to retrie
 
 ```Ruby
 # if you have installed friendly_id gem in your application you can do:
-@components = Binda:Structure.friendly.find('my-first-component').pages
+@components = Binda:Structure.friendly.find('my-first-component').components
 
 # if you don't want to install it you can do:
-@components = Binda:Structure.where("slug = 'my-first-component'").first.pages
+@components = Binda:Structure.where("slug = 'my-first-component'").first.components
 ```
 
-### Components (Pages)
+### Components
 
-`Components` (or `Pages`) are instances of a `Structure`.
+`Components` are instances of a `Structure`.
 
-To retrieve a `Components` (or `Pages`) you can:
+To retrieve a `Components` you can:
 
 ```Ruby
 # if you have installed friendly_id gem in your application you can do:
-@component = Binda:Page.friendly.find('my-first-component')
+@component = Binda:Component.friendly.find('my-first-component')
 
 # if you don't want to install it you can do:
-@component = Binda:Page.where("slug = 'my-first-component'").first
+@component = Binda:Component.where("slug = 'my-first-component'").first
 ```
 
 
@@ -59,12 +59,12 @@ Every field setting is based on a field type. You can create several field setti
 | Color (TODO) | Store an RGB color. |
 | Date | Store a date. |
 | Time | Store a time. |
-| Repeater (TODO) | Store multiple instances of a field or a collection of fields |
+| Repeater | Store multiple instances of a field or a collection of fields |
 
 
 ### How to get field content
 
-Every field setting has a unique `slug`. The default `slug` is made of the * structure name + field group name + field setting name *. You can customise the `slug` as you like keeping in mind that there every `slug` can be attach to only one field setting. 
+Every field setting has a unique `slug`. The default `slug` is made of the * structure name + field group name + field setting name *. If it's a child of a `repeater` the slug will include the `repeater` slug as well. You can customise the `slug` as you like keeping in mind that there every `slug` can be attach to only one field setting. 
 
 In order to retrieve a field content you can use a component helper.
 
@@ -72,7 +72,7 @@ In your controller you can access the `component` instance (at the moment `compo
 
 ```Ruby
 # controller
-@component = Binda:Page.find(1)
+@component = Binda:Component.find(1)
 
 # view
 @component.get_text('description')
@@ -81,7 +81,7 @@ In your controller you can access the `component` instance (at the moment `compo
 
 ### Component helpers
 
-Here below a list of helpers. These helpers are methods of the `Binda:Page` (which will be `Binda:Component` in the upcoming release) and the must be called on an instance in order to work. See [How to get field content](How-to-get-field-content).
+Here below a list of helpers. These helpers are methods of the `Binda:Component` and the must be called on an instance in order to work. See [How to get field content](How-to-get-field-content).
 
 | String | |
 |---|---|
