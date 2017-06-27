@@ -1,7 +1,3 @@
-> ## THIS IS A DRAFT
->
-> Please refer to the [official documentation](https://github.com/lacolonia/binda/wiki)
-
 ## Field types
 
 Every field setting is based on a field type. You can create several field settings based on a single field type. Here below a list of field types available:
