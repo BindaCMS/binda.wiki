@@ -1,5 +1,3 @@
-## Components
-
 `Components` are instances of a `Structure`.
 
 To retrieve a `Components` you can:
