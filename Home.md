@@ -2,17 +2,17 @@
 
 Binda is a CMS with an intuitive out-of-the-box interface to manage and customize page components.
 
-### Getting started
+The core element is the _structure_ element which is the finger print of any _component_ instance. Every _structure_ can have one or more _field-groups_ which can be populated with several _field-settings_. _Field-groups_ and _field-settings_ represent _components_ features, such as galleries, textareas, dates, repeaters and so on.
 
-Binda is based on `structure`s. A `structure` is the core element on which you can build any `component`. Every `structure` can have one or more `field-group`s which can be populated with several `field-setting`s. A `field-setting` is an instance of a field type that you can customise.
+## Quick Start
 
 Let's say your website needs a set of pages with a subtitle. That's super easy. 
 
-- create a _Page_ `structure`
-- go to General Details of _Page_ structure (see the small pencil icon)
-- set a _subtitle_ `field-setting`s based both on a `String` field type. 
+- create a "Page" _structure_
+- go to General Details of "Page" _structure_ (see the small pencil icon)
+- set a "Subtitle" _field-settings_ based both on a _String_ field type. 
 
-Done! Now you'll see the _Pages_ tab in your menu which will contain all your _pages_.
+Done! Now you'll see the "Pages" tab in your menu which will contain all your pages.
 
 It's easier learning by doing than by reading. ;-)
 
