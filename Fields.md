@@ -1,18 +1,13 @@
-## Field types
+Every field setting is based on a field type. You can create several field settings based on a single field type. 
 
-Every field setting is based on a field type. You can create several field settings based on a single field type. Here below a list of field types available:
+Here below a list of field types available:
 
 | Field setting | Details |
 |---|---|
 | String | Store a string. No formatting options available. |
 | Text | Store a text. TinyMCE let's you format the text as you like.   |
-| Asset | Store image. (TODO store file). |
-| Gallery (TODO) | Create a collection of images. |
-| Radio (TODO) | Store a value based on a list of elements. |
-| Select (TODO) | Store one or multiple values based on a list of elements. |
-| Color (TODO) | Store an RGB color. |
+| Asset | Store image. |
 | Date | Store a date. |
-| Time (TODO) | Store a time. |
 | Repeater | Store multiple instances of a field or a collection of fields |
 
 
