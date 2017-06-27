@@ -1,0 +1,11 @@
+### Binda Wiki Index
+
+- [Installation](https://github.com/lacolonia/binda/wiki/Installation)
+- [Structures](https://github.com/lacolonia/binda/wiki/Structures)
+- [Fields](https://github.com/lacolonia/binda/wiki/Fields)
+- [Components](https://github.com/lacolonia/binda/wiki/Components)
+- [Users](https://github.com/lacolonia/binda/wiki/Users)
+
+### Advanced topics
+
+- [How to create a form of nested components](https://github.com/lacolonia/binda/wiki/How-to-create-a-form-of-nested-components)
