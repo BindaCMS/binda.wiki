@@ -9,3 +9,7 @@
 ### Advanced topics
 
 - [How to create a form of nested components](https://github.com/lacolonia/binda/wiki/How-to-create-a-form-of-nested-components)
+
+### Contributing
+
+- [How to contribute](https://github.com/lacolonia/binda/wiki/Contributing)
