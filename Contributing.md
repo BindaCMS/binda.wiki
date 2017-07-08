@@ -40,7 +40,12 @@ rails g binda:setup
 ```
 
 # How to test
-Binda use RSpec, FactoryGirl and Capibara to run tests. You can find all specs in `spec` folder. Some spec are run against the database so ensure you have your Postgres database running. Then just run RSpec:
+Binda use RSpec, FactoryGirl and Capibara to run tests. You can find all specs in `spec` folder. Some spec are run against the database so ensure you have your Postgres database running and if it's the first time run:
+```
+rails db:migrate RAILS_ENV=test
+```
+
+Then just run RSpec every time you update the specs:
 ```
 rpsec
 ```
