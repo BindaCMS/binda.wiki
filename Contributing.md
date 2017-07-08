@@ -1,12 +1,15 @@
 Any contribution is more than welcome.
 
 To contribute [fork this project](https://github.com/lacolonia/binda/wiki/_new#fork-destination-box) and clone the fork in your local machine. There you are free to experiment following this principles:
-- don't add dependencies unless it's absolutely necessary
+- before diving into the code [open a issue](https://github.com/lacolonia/binda/issues/new) to explain what you 'd like to do
+- don't add gem dependencies unless it's absolutely necessary
 - keep it simple and be DRY
-- add tests
+- add [tests](#how-to-test)
 - comment your code following [Yard guidelines](http://www.rubydoc.info/gems/yard/file/docs/GettingStarted.md) principles (you can use `yard server --reload` and to see the HTML version at `http://localhost:8808`)
 - add/update documentation and “how-to” articles to Wiki
 - if you are not adding a core feature consider writing a plugin instead
+- improve and/or add new I18n translations
+- when fixing a bug, provide a failing test case that your patch solves
 
 # How to work locally
 To see what you are actually doing you can make use of the **dummy application** which is shipped with Binda.
