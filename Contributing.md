@@ -1,0 +1,43 @@
+Any contribution is more than welcome.
+
+To contribute [fork this project](https://github.com/lacolonia/binda/wiki/_new#fork-destination-box) and clone the fork in your local machine. There you are free to experiment following this principles:
+- don't add dependencies unless it's absolutely necessary
+- keep it simple and be DRY
+- add tests
+- comment your code following [Yard guidelines](http://www.rubydoc.info/gems/yard/file/docs/GettingStarted.md) principles (you can use `yard server --reload` and to see the HTML version at `http://localhost:8808`)
+- add/update documentation and “how-to” articles to Wiki
+- if you are not adding a core feature consider writing a plugin instead
+
+# How to work locally
+To see what you are actually doing you can make use of the **dummy application** which is shipped with Binda.
+
+```
+cd spec/dummy
+rails g binda:install
+```
+
+In order to make the dummy application flexible Binda's settings aren't save in the repository, which means that every time you clone the Binda repository you will need to run the installer again on a clean database.
+Here the files/folders which are ignored by `.gitignore`:
+
+```
+spec/dummy/db/migrate/
+spec/dummy/db/schema.rb
+spec/dummy/config/initializers/devise.rb
+spec/dummy/public/uploads/
+spec/dummy/log/*.log
+spec/dummy/tmp/
+```
+
+If you need to reset your database:
+```
+cd spec/dummy
+rails db:drop
+rails db:create
+rails g binda:setup
+```
+
+# How to test
+Binda use RSpec, FactoryGirl and Capibara to run tests. You can find all specs in `spec` folder. Some spec are run against the database so ensure you have your Postgres database running. Then just run RSpec:
+```
+rpsec
+```
