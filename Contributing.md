@@ -5,7 +5,7 @@ To contribute [fork this project](https://github.com/lacolonia/binda/wiki/_new#f
 - don't add gem dependencies unless it's absolutely necessary
 - keep it simple and be DRY
 - add [tests](#how-to-test)
-- comment your code following [Yard guidelines](http://www.rubydoc.info/gems/yard/file/docs/GettingStarted.md) principles (you can use `yard server --reload` and to see the HTML version at `http://localhost:8808`)
+- comment your code following [Yard guidelines](http://www.rubydoc.info/gems/yard/file/docs/GettingStarted.md) principles (use `yard server --reload` to see the HTML version at `http://localhost:8808` and, while server is running you can update the doc via `yard doc` on a different command line window)
 - add/update documentation and “how-to” articles to Wiki
 - if you are not adding a core feature consider writing a plugin instead
 - improve and/or add new I18n translations
