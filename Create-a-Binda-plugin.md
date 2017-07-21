@@ -89,7 +89,9 @@ it should return something like:
 > 0 examples, 0 failures
 which is totally fine as you haven't set anything.
 
-Before coding anything make sure you tell `config.generators` to use Rspec:
+Before coding anything make sure you complete the following steps: 
+
+1) Tell `config.generators` to use Rspec:
 ```
 module BindaNewFeature
   class Engine < ::Rails::Engine
@@ -102,3 +104,35 @@ module BindaNewFeature
 end
 ```
 This makes sure Rails creates a spec every time you generate something with `rails g` command (be it a model, controller or scaffold).
+
+2) change a line in `spec/rails_helper.rb`
+```
+# require File.expand_path('../../config/environment', __FILE__)
+# should be changed to
+require File.expand_path('../dummy/config/environment', __FILE__)
+```
+
+3)
+Create db and run migrations. There is no need to set any postgres role/user so you just need:
+```
+rails db:create && rails db:migrate
+```
+
+### See if it works
+Let's create a fake controller to see if the plugin works.
+```
+rails g controller foos --no-assets
+```
+This command create a controller called `Foos` and, we have done everything correctly, we should have a spec ready to be populated with tests in `spec/controllers/binda_new_feature/foos_controller_spec.rb`.
+
+Lets add a test to that spec:
+```
+require 'rails_helper'
+
+module BindaMultilanguage
+  RSpec.describe FoosController, type: :controller do
+    it 'returns foo' do
+    end
+  end
+end
+```
