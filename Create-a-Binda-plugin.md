@@ -14,6 +14,8 @@ We will `--skip-test` as we are going to use Rspec instead of standard Ruby on R
 ## Add dependencies
 Populate `binda_new_feature.gemspec` with dependencies and replace every `TODO` with a content that makes sense.
 ```ruby
+# binda_new_feature.gemspec
+
 $:.push File.expand_path("../lib", __FILE__)
 
 # Maintain your gem's version:
