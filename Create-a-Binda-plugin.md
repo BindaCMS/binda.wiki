@@ -1,7 +1,5 @@
 You can create a plugin to add new features to Binda. This is the most suitable and correct way to develop a new feature that will be possibly shared and use by everyone in the future.
 
-# How to 
-
 ## Create a new plugin
 The first step is to create a plugin.
 ```
