@@ -13,3 +13,4 @@
 ### Contributing
 
 - [How to contribute](https://github.com/lacolonia/binda/wiki/Contributing)
+- [Create a Binda plugin](https://github.com/lacolonia/binda/wiki/Create-a-Binda-plugin)
