@@ -115,7 +115,9 @@ require File.expand_path('../dummy/config/environment', __FILE__)
 3)
 Create db and run migrations. There is no need to set any postgres role/user so you just need:
 ```
-rails db:create && rails db:migrate
+cd spec/dummy
+rails db:create
+rails db:migrate
 ```
 
 ### See if it works
