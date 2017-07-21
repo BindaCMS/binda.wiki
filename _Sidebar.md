@@ -1,5 +1,6 @@
 ### Binda Index
 
+- [Home](https://github.com/lacolonia/binda/wiki)
 - [Installation](https://github.com/lacolonia/binda/wiki/Installation)
 - [Structures](https://github.com/lacolonia/binda/wiki/Structures)
 - [Fields](https://github.com/lacolonia/binda/wiki/Fields)
