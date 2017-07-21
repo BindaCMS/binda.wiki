@@ -54,7 +54,7 @@ rails generate rspec:install
 2) Install Binda on the dummy application
 ```
 cd spec/dummy
-rails g binda:install
+rails generate binda:install
 ```
 
 3) Tell `config.generators` to use Rspec:
@@ -84,7 +84,7 @@ require File.expand_path('../dummy/config/environment', __FILE__)
 ## Create a first test
 Let's create a fake controller to see if the plugin works.
 ```
-rails g controller binda/foos index --skip-namespace
+rails generate controller binda/foos index --skip-namespace
 ```
 
 This command create a controller called `Binda::Foos` which will be integrated to `Binda` engine and, we have done everything correctly, we should have a spec ready to be populated with tests in `spec/controllers/binda/foos_controller_spec.rb`.
