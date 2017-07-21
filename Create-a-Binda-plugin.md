@@ -23,9 +23,9 @@ require "binda_new_feature/version"
 Gem::Specification.new do |s|
   s.name        = "binda_new_feature"
   s.version     = BindaNewFeature::VERSION
-  s.authors     = ["Mr Smith"]
-  s.email       = ["my@mail.com"]
-  s.homepage    = "http://domain.com"
+  s.authors     = ["Me"]
+  s.email       = ["me@mydomain.com"]
+  s.homepage    = "http://mydomain.com"
   s.summary     = "Binda New Feature is plugin for Binda CMS"
   s.description = "Use this plugin to enable new feature in your application"
   s.license     = "MIT"
