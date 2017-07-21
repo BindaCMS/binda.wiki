@@ -5,9 +5,11 @@ You can create a plugin to add new features to Binda. This is the most suitable 
 ## Create a new plugin
 The first step is to create a plugin.
 ```
-rails plugin new binda_new_feature -T --dummy-path=spec/dummy --mountable
+rails plugin new binda_new_feature --skip-test --dummy-path=spec/dummy --mountable
 ```
-This will create a folder `binda_new_feature` which will also be the name of your plugin (`BindaNewFeature`).
+This will create a folder `binda_new_feature` which will contain your plugin `BindaNewFeature`. 
+
+We will `--skip-test` as we are going to use Rspec instead of standard Ruby on Rails test suite. For the same reason the `--dummy-path` will change to `spec/dummy`. Ultimately we want the plugin to be `--mountable`.
 
 ## Add dependencies
 Populate `binda_new_feature.gemspec` with dependencies and replace every `TODO` with a content that makes sense.
@@ -87,8 +89,10 @@ rails g controller binda/foos index --skip-namespace
 
 This command create a controller called `Binda::Foos` which will be integrated to `Binda` engine and, we have done everything correctly, we should have a spec ready to be populated with tests in `spec/controllers/binda/foos_controller_spec.rb`.
 
-Lets add Binda routes to that spec:
+Lets add Binda routes to that spec. (See why you need to specify routes [here](https://content.pivotal.io/blog/writing-rails-engine-rspec-controller-tests))
 ```ruby
+# spec/controllers/binda/foos_controller_spec.rb
+
 require 'rails_helper'
 
 module BindaNewFeature
@@ -107,7 +111,6 @@ module BindaNewFeature
   end
 end
 ```
-See why you need to specify routes [here](https://content.pivotal.io/blog/writing-rails-engine-rspec-controller-tests).
 
 The generator unfortunately creates a namespace inside `BindaNewFeature::Engine.routes` which we will not use. Instead add the folloing lines which uses `Binda::Engine.routes`
 ```ruby
