@@ -88,3 +88,17 @@ it should return something like:
 >
 > 0 examples, 0 failures
 which is totally fine as you haven't set anything.
+
+Before coding anything make sure you tell `config.generators` to use Rspec:
+```
+module BindaNewFeature
+  class Engine < ::Rails::Engine
+    isolate_namespace BindaNewFeature
+
+    config.generators do |g|
+      g.test_framework :rspec
+    end
+  end
+end
+```
+This makes sure Rails creates a spec every time you generate something with `rails g` command (be it a model, controller or scaffold).
