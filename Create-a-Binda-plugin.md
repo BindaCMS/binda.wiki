@@ -84,19 +84,19 @@ require File.expand_path('../dummy/config/environment', __FILE__)
 ## Create a first test
 Let's create a fake controller to see if the plugin works.
 ```
-rails generate controller binda/foos index --skip-namespace
+rails generate controller binda/foo index --skip-namespace
 ```
 
-This command create a controller called `Binda::Foos` which will be integrated to `Binda` engine and, we have done everything correctly, we should have a spec ready to be populated with tests in `spec/controllers/binda/foos_controller_spec.rb`.
+This command create a controller called `Binda::Foo` which will be integrated to `Binda` engine and, we have done everything correctly, we should have a spec ready to be populated with tests in `spec/controllers/binda/foo_controller_spec.rb`.
 
 Lets add Binda routes to that spec. (See why you need to specify routes [here](https://content.pivotal.io/blog/writing-rails-engine-rspec-controller-tests))
 ```ruby
-# spec/controllers/binda/foos_controller_spec.rb
+# spec/controllers/binda/foo_controller_spec.rb
 
 require 'rails_helper'
 
 module BindaNewFeature
-  RSpec.describe FoosController, type: :controller do
+  RSpec.describe FooController, type: :controller do
 
     # This line is very important
     routes { Binda::Engine.routes }
@@ -120,8 +120,8 @@ BindaNewFeature::Engine.routes.draw do
 end
 
 Binda::Engine.routes.draw do
-  get 'foos', to: 'foos#index'
+  get 'foo', to: 'foo#index'
 end
 ```
 
-Now running `rspec` the test should pass. (you might have a pending example for the foos helper, but that's not a problem for now).
+Now running `rspec` the test should pass. (you might have 2 pending examples for foo helper and view, but that's not a problem for now).
