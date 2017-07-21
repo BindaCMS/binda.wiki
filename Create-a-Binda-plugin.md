@@ -148,11 +148,11 @@ end
 See why you need to specify routes [here](https://content.pivotal.io/blog/writing-rails-engine-rspec-controller-tests).
 
 Now running `rspec` command from your plugin root you should get
->   1) BindaNewFeature::FoosController GET #index returns http success
->     Failure/Error: get :index
+>   1) BindaNewFeature::FoosController GET #index returns http success  
+>   Failure/Error: get :index  
 >
->     ActionController::UrlGenerationError:
->       No route matches {:action=>"index", :controller=>"binda_new_feature/foos"}
+>   ActionController::UrlGenerationError:  
+>   No route matches {:action=>"index", :controller=>"binda_new_feature/foos"}
 
 So let's fix this creating an index action in the controller and create a route pointing to that action.
 ```ruby
