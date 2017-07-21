@@ -3,7 +3,7 @@ You can create a plugin to add new features to Binda. This is the most suitable 
 # How to 
 
 ## Create a new plugin
-The first step is to create a plugin via the rails command:
+The first step is to create a plugin.
 ```
 rails plugin new binda_new_feature -T --dummy-path=spec/dummy --mountable
 ```
@@ -31,68 +31,34 @@ Gem::Specification.new do |s|
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.md"]
 
   s.add_dependency "rails",                                ">= 5.0", "< 5.2"
-
   s.add_dependency "binda",                                "~> 0.0"
 
-  # Dummy app suite
-  s.add_development_dependency "listen",                   "~> 3.1"
-  s.add_development_dependency "pg",                       "~> 0.21"
-
   # Test suite
-  s.add_development_dependency "pry-rails",                "~> 0.3.5"
   s.add_development_dependency "rspec-rails",              ">= 3.5",       "< 3.7"
-  s.add_development_dependency "autoprefixer-rails",       "~> 7.1"
-  s.add_development_dependency "capybara",                 "~> 2.14"
-  s.add_development_dependency "factory_girl_rails",       "~> 4.8"
-  s.add_development_dependency "database_cleaner",         "~> 1.6"
-
-  # Documentation suite
-  s.add_development_dependency "yard",                     "~> 0.9"
 end
 ```
 
-Make sure all dependencies are versioned in order to avoid issues due to deprecation in future releases.
+Make sure all dependencies are versioned in order to avoid issues due to deprecation in future releases. (The above versions are dated 07/2017)
 
-## Setup dummy app
-Update the `spec/dummy/config/database.yml` replacing `sqlite3` with `postgresql`.
-```ruby
-default: &default
-  adapter: postgresql
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  timeout: 5000
-  host: localhost
+## Prepare plugin for testing
+Before coding anything make sure you complete the following steps: 
 
-development:
-  <<: *default
-  database: binda_new_feature_development
 
-# Warning: The database defined as "test" will be erased and
-# re-generated from your development database when you run "rake".
-# Do not set this db to the same as development or production.
-test:
-  <<: *default
-  database: binda_new_feature_test
-```
-
-## Setup a test
-Before running any test you need to setup Rspec files.
+1) Install Rspec
 ```
 rails generate rspec:install
 ```
-This generates the Rspec files inside `spec` folder. From your plugin root you can now run 
-```
-rspec
-```
-it should return something like: 
-> No examples found. 
->
-> 0 examples, 0 failures
-which is totally fine as you haven't set anything.
 
-Before coding anything make sure you complete the following steps: 
+2) Install Binda on the dummy application
+```
+cd spec/dummy
+rails g binda:install
+```
 
-1) Tell `config.generators` to use Rspec:
+3) Tell `config.generators` to use Rspec:
 ```ruby
+# lib/binda_new_feature/engine.rb
+
 module BindaNewFeature
   class Engine < ::Rails::Engine
     isolate_namespace BindaNewFeature
@@ -100,40 +66,36 @@ module BindaNewFeature
     config.generators do |g|
       g.test_framework :rspec
     end
+
   end
 end
 ```
-This makes sure Rails creates a spec every time you generate something with `rails g` command (be it a model, controller or scaffold).
+This makes sure Rails uses Rspec to create test specs every time you generate something with `rails g` command (be it a model, controller or scaffold).
 
-2) change a line in `spec/rails_helper.rb`
+4) change a line in `spec/rails_helper.rb`
 ```ruby
 # require File.expand_path('../../config/environment', __FILE__)
 # should be changed to
 require File.expand_path('../dummy/config/environment', __FILE__)
 ```
 
-3) Create db and run migrations. There is no need to set any postgres role/user so you just need:
-```
-cd spec/dummy
-rails db:create
-rails db:migrate
-```
-
-## See if it works
+## Create a first test
 Let's create a fake controller to see if the plugin works.
 ```
-rails g controller foos --no-assets
+rails g controller binda/foos index --skip-namespace
 ```
-This command create a controller called `Foos` and, we have done everything correctly, we should have a spec ready to be populated with tests in `spec/controllers/binda_new_feature/foos_controller_spec.rb`.
 
-Lets add a test to that spec:
+This command create a controller called `Binda::Foos` which will be integrated to `Binda` engine and, we have done everything correctly, we should have a spec ready to be populated with tests in `spec/controllers/binda/foos_controller_spec.rb`.
+
+Lets add Binda routes to that spec:
 ```ruby
 require 'rails_helper'
 
 module BindaNewFeature
   RSpec.describe FoosController, type: :controller do
 
-    routes { BindaNewFeature::Engine.routes }
+    # This line is very important
+    routes { Binda::Engine.routes }
 
     describe 'GET #index' do
       it 'returns http success' do
@@ -147,30 +109,14 @@ end
 ```
 See why you need to specify routes [here](https://content.pivotal.io/blog/writing-rails-engine-rspec-controller-tests).
 
-Now running `rspec` command from your plugin root you should get
->   1) BindaNewFeature::FoosController GET #index returns http success  
->   Failure/Error: get :index  
->
->   ActionController::UrlGenerationError:  
->   No route matches {:action=>"index", :controller=>"binda_new_feature/foos"}
-
-So let's fix this creating an index action in the controller and create a route pointing to that action.
-```ruby
-# app/controllers/binda_new_feature/foos_controller.rb
-require_dependency "binda_new_feature/application_controller"
-
-module BindaNewFeature
-  class FoosController < ApplicationController
-    def index
-      head :ok
-    end
-  end
-end
-```
+The generator unfortunately creates a namespace inside `BindaNewFeature::Engine.routes` which we will not use. Instead add the folloing lines which uses `Binda::Engine.routes`
 ```ruby
 # config/routes.rb
 
 BindaNewFeature::Engine.routes.draw do
+end
+
+Binda::Engine.routes.draw do
   get 'foos', to: 'foos#index'
 end
 ```
