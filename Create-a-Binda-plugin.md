@@ -129,13 +129,12 @@ Now running `rspec` the test should pass. (you might have 2 pending examples for
 ## Extend a Binda models and controllers
 Sometimes you want to add new methods to Binda models with your plugin. In order to do it you need to make your plugin aware of Binda and its models. To achive it require Binda at the top of the `lib/binda_new_feature/engine.rb` like so:
 ```ruby
-# lib/binda_new_feature/engine.rb
-
 require "binda"
 ```
 If you want to access Binda::ApplicationController to inherit its methods change the parent_controller configuration of your plugin in the same file:
 ```ruby
 # lib/binda_new_feature/engine.rb
+
 # ... all `require` gems
 
 module BindaNewFeature
