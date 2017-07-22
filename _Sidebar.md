@@ -6,6 +6,7 @@
 - [Fields](https://github.com/lacolonia/binda/wiki/Fields)
 - [Components](https://github.com/lacolonia/binda/wiki/Components)
 - [Users](https://github.com/lacolonia/binda/wiki/Users)
+- [Extra features and plugins](https://github.com/lacolonia/binda/wiki/Extra-features-and-plugins)
 
 ### Advanced topics
 
