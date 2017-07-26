@@ -58,6 +58,18 @@ Here below a list of helpers. These helpers are methods of the `Binda:Component`
 |`has_repeater( slug )`| Returns `true/false`|
 |`get_repeater( slug )`| Returns an array of repeaters. See next session for more details. |
 
+| Select ||
+|---|---|
+|`get_select_choices( slug )`| Returns an array of choices |
+
+| Radio ||
+|---|---|
+|`get_radio_choice( slug )`| Returns a choice object |
+
+| Checkbox ||
+|---|---|
+|`get_checkbox_choices( slug )`| Returns an array of choices |
+
 ## Repeaters
 Every field settings generate a single field instance. Repeaters are group of fields that can have more than one field instance. On the field setting side you can add to a repeater as many fields as you need. On the component side you have the possibility to create several instances of the same group of fields belonging to that repeater.
 
@@ -94,6 +106,5 @@ The code can be something like this:
   slide.get_image_path
 end
 ```
-
 
 The repeater model `Binda::Repeater` can make use of any of the [helper](#component-helpers) listed above.

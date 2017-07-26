@@ -1,7 +1,7 @@
 Add the gem to your application's Gemfile:
 
 ```ruby
-gem 'binda', '~> 0.0.3'
+gem 'binda', '~> 0.0.6'
 ```
 
 Then execute:
