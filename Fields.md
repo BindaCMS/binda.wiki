@@ -34,12 +34,12 @@ Here below a list of helpers. These helpers are methods of the `Binda:Component`
 
 | String | |
 |---|---|
-| `has_text( slug )`| Returns 'true/false' |
+| `has_text( slug )`| Returns `true/false` |
 | `get_text( slug )`| Returns the text. Use [`simple_format`](https://apidock.com/rails/ActionView/Helpers/TextHelper/simple_format) to maintain HTML tags. |
 
 | Text | |
 |---|---|
-| `has_text( slug )`| Returns 'true/false'. |
+| `has_text( slug )`| Returns `true/false`. |
 | `get_text( slug )`| Returns the text. Use [`simple_format`](https://apidock.com/rails/ActionView/Helpers/TextHelper/simple_format) to maintain HTML tags. |
 
 | Asset | |
