@@ -3,8 +3,8 @@
 - [Home](https://github.com/lacolonia/binda/wiki)
 - [Installation](https://github.com/lacolonia/binda/wiki/Installation)
 - [Structures](https://github.com/lacolonia/binda/wiki/Structures)
-- [Fields](https://github.com/lacolonia/binda/wiki/Fields)
 - [Components](https://github.com/lacolonia/binda/wiki/Components)
+- [Fields](https://github.com/lacolonia/binda/wiki/Fields)
 - [Users](https://github.com/lacolonia/binda/wiki/Users)
 - [Extra features and plugins](https://github.com/lacolonia/binda/wiki/Extra-features-and-plugins)
 
