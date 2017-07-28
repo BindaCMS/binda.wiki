@@ -1,15 +1,23 @@
-Add the gem to your application's Gemfile:
-
+Install Binda via terminal
+```bash
+gem install binda
+```
+alternatively add the gem to your application's Gemfile:
 ```ruby
 gem 'binda', '~> 0.0.6'
 ```
 
 Then execute:
 ```bash
-$ bundle
+$ bundle install
 ```
 
-To install Binda run the installer from terminal. 
+Make sure you have a database:
+```bash
+rails db:create
+```
+
+To complete binda installation run the installer from terminal.
 ``` bash
 $ rails g binda:install
 ```
