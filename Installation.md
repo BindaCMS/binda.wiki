@@ -12,12 +12,9 @@ Then execute:
 $ bundle install
 ```
 
-Make sure you have a database:
-```bash
-rails db:create
-```
+Before completing the installation you need to setup the database. If you are going to use Postgres set it up now.
 
-To complete binda installation run the installer from terminal.
+To complete binda installation run the installer from terminal. Binda will take you through a bit of configuration where you will setup the first user and some basic details.
 ``` bash
 $ rails g binda:install
 ```
