@@ -19,7 +19,7 @@ To get published components but ordered by 'position' column
 get_components('other-components', true, 'position ASC' )
 ```
 
-### Usign the rails way
+### Using the rails way
 
 ```Ruby
 @component = Binda::Component.where( slug: 'my-first-component').first
