@@ -110,4 +110,4 @@ The code can be something like this:
 end
 ```
 
-The repeater model `Binda::Repeater` can make use of any of the [helper](#component-helpers) listed above.
+The repeater model `Binda::Repeater` can make use of any of the [helpers methods](#component-helpers) listed above.
