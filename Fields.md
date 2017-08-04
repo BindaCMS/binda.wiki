@@ -1,13 +1,16 @@
 Every field setting is based on a field type. You can create several field settings based on a single field type. 
 
-Here below a list of field types available:
+Here below a list of field types available and their use:
 
-| Field setting | Details |
+| Field setting | Use details |
 |---|---|
 | String | Store a string. No formatting options available. |
 | Text | Store a text. TinyMCE let's you format the text as you like.   |
 | Asset | Store image. |
 | Date | Store a date. |
+| Radio | Select one choice amongst a custom set |
+| Select | Select one or more choices amongst a custom set |
+| Check Box | Select one or more choices amongst a custom set |
 | Repeater | Store multiple instances of a field or a collection of fields |
 
 
