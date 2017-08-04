@@ -71,7 +71,7 @@ Here below a list of helpers. These helpers are methods of the `Binda:Component`
 
 | Checkbox ||
 |---|---|
-|`get_checkbox_choices( slug )`| Returns an array of label/value pairs of all the selected choices. If none is chosen it returns nil |
+|`get_checkbox_choices( slug )`| Returns an array of label/value pairs of all the selected choices |
 
 ## Repeaters
 Every field settings generate a single field instance. Repeaters are group of fields that can have more than one field instance. On the field setting side you can add to a repeater as many fields as you need. On the component side you have the possibility to create several instances of the same group of fields belonging to that repeater.
