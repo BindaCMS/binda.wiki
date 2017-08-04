@@ -4,9 +4,4 @@ During the installation process you will be asked to provide the _website name_,
 
 This two preferences can be changed later on inside _Dashboard_ panel visible in the sidebar. 
 
-You can customize the _Dashboard_ panel adding, removing and modifing fields. Open _Dashboard structure_ panel and you will have full access to it. _Dashboard structure_ is visible only to super administrators.
-
-# Behind the scene
-_Website name_ and _website description_ are two instance of `Binda::FieldSetting` that belong to a `Binda::Structure` instance named `dashboard`.
-
-The `dashboard` structure can have only one instance of `Binda::Component`.
+You can customize the _Dashboard_ panel adding, removing and modifing fields, infact in _Structures_ you can find the one related to the _Dashboard_ which you can edit as you like. The only thing you shouldn't is to turn it into a `component`!
