@@ -4,7 +4,7 @@ In order to retrieve a single `Component` you can use one of the following metho
 
 ### Using the helper
 
-A useful helper is `get_components`. This helper will retrieve all _components_ from a specific _structure_. 
+A useful helper is `get_components`. This helper will retrieve all _components_ from a specific _structure_. In order to use this helper your application must inherit the method from Binda. To achieve this behaviour replace `ActionController::Base` with `Binda::ApplicationController` in your `app/controller/application_controller.rb`.
 
 To get just published ordered by ID.
 ```Ruby
@@ -19,7 +19,7 @@ To get published components but ordered by 'position' column
 get_components('other-components', true, 'position ASC' )
 ```
 
-### Usign the rails way
+### Using the rails way
 
 ```Ruby
 @component = Binda::Component.where( slug: 'my-first-component').first
