@@ -63,15 +63,15 @@ Here below a list of helpers. These helpers are methods of the `Binda:Component`
 
 | Select ||
 |---|---|
-|`get_select_choices( slug )`| Returns an array with label and value of the selected choice |
+|`get_select_choice( slug )`| Returns an hash with label and value of the selected choice |
 
 | Radio ||
 |---|---|
-|`get_radio_choice( slug )`| Returns an array with label and value of the selected choice |
+|`get_radio_choice( slug )`| Returns an hash with label and value of the selected choice |
 
 | Checkbox ||
 |---|---|
-|`get_checkbox_choices( slug )`| Returns an array of label/value pairs of all the selected choices |
+|`get_checkbox_choices( slug )`| Returns an hash of label/value pairs of all the selected choices |
 
 ## Repeaters
 Every field settings generate a single field instance. Repeaters are group of fields that can have more than one field instance. On the field setting side you can add to a repeater as many fields as you need. On the component side you have the possibility to create several instances of the same group of fields belonging to that repeater.
