@@ -4,19 +4,28 @@ In order to retrieve a single `Component` you can use one of the following metho
 
 ### Using the helper
 
-A useful helper is `get_components`. This helper will retrieve all _components_ from a specific _structure_. In order to use this helper your application must inherit the method from Binda. To achieve this behaviour replace `ActionController::Base` with `Binda::ApplicationController` in your `app/controller/application_controller.rb`.
+A useful helper is `get_components`. This helper will retrieve all _components_ from a specific _structure_. In order to use this helper your application must inherit the method from Binda. To be able to use this helper you need to include the `::Binda::ComponentControllerHelper` in `app/controller/application_controller.rb`.
 
-To get just published ordered by ID.
 ```Ruby
-get_components('nice-components')
+# app/controller/application_controller.rb
+class ApplicationController < ActionController::Base
+  include ::Binda::ComponentControllerHelper
+end
 ```
-To get draft and published
+
+Then in any of your controllers you can retrive the components belongin to a specific structure just using the structure slug. Let's see an example that uses the `page` structure to retrieve all related components.
+
+1) Default option: get the published components ordered by ID.
 ```Ruby
-get_components('other-components', false )
+get_components('page')
 ```
-To get published components but ordered by 'position' column
+2) Get draft and published
 ```Ruby
-get_components('other-components', true, 'position ASC' )
+get_components('page', false )
+```
+3) Get published components but ordered by 'position' column
+```Ruby
+get_components('page', true, 'position ASC' )
 ```
 
 ### Using the rails way
