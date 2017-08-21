@@ -1,4 +1,4 @@
-Every field setting is based on a field type. You can create several field settings based on a single field type. 
+Every _field setting_ is based on a field type. You can create several field settings based on a single field type. 
 
 Here below a list of field types available and their use:
 
@@ -9,7 +9,7 @@ Here below a list of field types available and their use:
 | Asset | Store image. |
 | Date | Store a date. |
 | Radio | Select one choice amongst a custom set |
-| Select | Select one or more choices amongst a custom set |
+| Selection | Select one or more choices amongst a custom set |
 | Check Box | Select one or more choices amongst a custom set |
 | Repeater | Store multiple instances of a field or a collection of fields |
 
@@ -18,22 +18,26 @@ Here below a list of field types available and their use:
 
 Every field setting has a unique `slug`. The default `slug` is made of the * structure name + field group name + field setting name *. If it's a child of a `repeater` the slug will include the `repeater` slug as well. You can customise the `slug` as you like keeping in mind that there every `slug` can be attach to only one field setting. 
 
-In order to retrieve a field content you can use a component helper.
+In order to retrieve a field content you can use one of the following helpers.
 
-In your controller you can access the `component` instance (at the moment `component` is named `page`, but it will change to `component` in the upcoming release):
+Let's say you want to get a specific field from a `component` instance:
 
 ```Ruby
 # controller
-@component = Binda:Component.find(1)
+@component = Binda::Component.find(1)
 
 # view
 @component.get_text('description')
 # => 'Hellow world'
 ```
 
-## Component helpers
+This helpers will work for any instance of `Binda::Component`, `Binda::Board` and `Binda::Repeater`.
 
-Here below a list of helpers. These helpers are methods of the `Binda:Component` and the must be called on an instance in order to work. See [How to get field content](How-to-get-field-content).
+## Helpers
+
+Here below a list of helpers. 
+
+You can retrieve field content from a instance of `Binda::Component`, `Binda::Board` or `Binda::Repeater`. See [How to get field content](How-to-get-field-content).
 
 | String | |
 |---|---|
@@ -61,9 +65,9 @@ Here below a list of helpers. These helpers are methods of the `Binda:Component`
 |`has_repeater( slug )`| Returns `true/false`|
 |`get_repeater( slug )`| Returns an array of repeaters. See next session for more details. |
 
-| Select ||
+| Selection ||
 |---|---|
-|`get_select_choice( slug )`| Returns an hash with label and value of the selected choice |
+|`get_selection_choice( slug )`| Returns an hash with label and value of the selected choice |
 
 | Radio ||
 |---|---|
@@ -73,10 +77,17 @@ Here below a list of helpers. These helpers are methods of the `Binda:Component`
 |---|---|
 |`get_checkbox_choices( slug )`| Returns an hash of label/value pairs of all the selected choices |
 
-## Repeaters
-Every field settings generate a single field instance. Repeaters are group of fields that can have more than one field instance. On the field setting side you can add to a repeater as many fields as you need. On the component side you have the possibility to create several instances of the same group of fields belonging to that repeater.
+If you want more information check the [gem documentation](http://www.rubydoc.info/gems/binda/FieldableHelpers).
 
-An example: imagine you setup a repeater with two children, a string and a asset field.
+## Repeaters
+
+Generally a _field setting_ is associated to a single content entry. Therefore if a _field setting_ has type `text` there will be only one `Binda::Text` related to it.
+
+If you want to have multiple entries for a single _field setting_ you need to create a _repeater_. 
+
+For example: lets say you have a _Movie_ component and you need to list some credits. You can create a _repeater_ and add a field setting with type `string` and name it _credit_. In the _movie_ editor you will able to add as many credit field you like. 
+
+Another example: imagine you setup a repeater with two children, a string and a asset field.
 ```
 page (structure)
 |__ default details (field_group)

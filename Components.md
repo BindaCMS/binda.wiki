@@ -31,19 +31,15 @@ get_components('page', true, 'position ASC' )
 ### Using the rails way
 
 ```Ruby
-@component = Binda::Component.where( slug: 'my-first-component').first
+@component = Binda::Component.find_by( slug: 'my-first-component')
 ```
 
-or, if you are using [friendly_id](https://github.com/norman/friendly_id) gem:
-```Ruby
-@component = Binda::Component.friendly.find('my-first-component')
-```
 
 ### Get components from structure
 
 Then, if you want to retrieve all components that belongs to a specific structure you can do the following:
 
 ```Ruby
-@structure = Binda::Structure.where( slug: 'my-structure').first
+@structure = Binda::Structure.find_by( slug: 'my-structure')
 @components = @structure.components
 ```
