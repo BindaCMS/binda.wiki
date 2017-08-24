@@ -4,7 +4,7 @@ gem install binda
 ```
 alternatively add the gem to your application's Gemfile:
 ```ruby
-gem 'binda', '~> 0.0.6'
+gem 'binda'
 ```
 
 Then execute:
