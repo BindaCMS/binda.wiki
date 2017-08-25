@@ -13,7 +13,7 @@
 
 ### Advanced topics
 
-- [Upgrade](https://github.com/lacolonia/wiki/Upgrade)
+- [Upgrade](https://github.com/lacolonia/binda/wiki/Upgrade)
 - [Create a Binda plugin](https://github.com/lacolonia/binda/wiki/Create-a-Binda-plugin)
 - [How to create a form of nested components](https://github.com/lacolonia/binda/wiki/How-to-create-a-form-of-nested-components)
 
