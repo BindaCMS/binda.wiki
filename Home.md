@@ -14,4 +14,4 @@ Done! Now you'll see the "Pages" tab in your menu which will contain all your pa
 
 It's easier learning by doing than by reading. ;-)
 
-[[https://github.com/lacolonia/binda/blob/master/binda-tutorial-01-03.gif]]
+[[https://github.com/lacolonia/binda/blob/master/binda-01.gif]]
